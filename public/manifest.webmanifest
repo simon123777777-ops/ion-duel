@@ -1,0 +1,15 @@
+{
+  "name": "离子对决",
+  "short_name": "离子对决",
+  "description": "跟对手抢写离子方程式，先写对的人发动攻击。",
+  "lang": "zh-CN",
+  "theme_color": "#121610",
+  "background_color": "#121610",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

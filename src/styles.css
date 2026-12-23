@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif;
+  --color-bg: #121610;
+  --color-surface: #1c2419;
+  --color-fg: #e7f0df;
+  --color-muted: #a4af9b;
+  --color-line: #3b4b35;
+  --color-acid: #d6ef4a;
+  --color-acid-ink: #1a2208;
+  --color-hit: #ee735e;
+  --color-hit-ink: #2a100c;
+  --color-slip: #243026;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    min-height: 100%;
+    background: var(--color-bg);
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    margin: 0;
+    background:
+      radial-gradient(circle at 10% 0%, oklch(from var(--color-acid) l c h / 0.055), transparent 32rem),
+      radial-gradient(circle at 100% 90%, oklch(from var(--color-hit) l c h / 0.04), transparent 30rem),
+      var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--color-acid);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-acid);
+    color: var(--color-acid-ink);
+  }
+}
+
+.hp-fill {
+  transition: width 280ms ease;
+}
+
+.shake-you,
+.shake-them {
+  animation: bench-shake 280ms ease;
+}
+
+@keyframes bench-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-7px);
+  }
+  70% {
+    transform: translateX(7px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
